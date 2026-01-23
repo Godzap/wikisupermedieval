@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Manual de Culinária — Sistema de Comida (Tiers 1–3)</title>
+    <style>
+        :root {
+            --ink: #2b2116;
+            --muted: #5a4630;
+            --gold: #b08b45;
+            --paper: #efe3c8;
+            --paper-2: #e7d8b8;
+            --border: rgba(43, 33, 22, .25);
+            --shadow: rgba(0, 0, 0, .12);
+
+            --accent: #2f5a3b;
+            /* verde */
+            --accent2: #7b2f2f;
+            /* alerta */
+            --note: #233a2b;
+
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+            --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: var(--serif);
+            background:
+                radial-gradient(1200px 600px at 20% 10%, rgba(255, 255, 255, .30), transparent 60%),
+                radial-gradient(900px 500px at 80% 30%, rgba(255, 255, 255, .18), transparent 55%),
+                linear-gradient(180deg, #1a1510, #0f0c09 55%, #0a0806);
+            padding: 32px 14px;
+        }
+
+        .book {
+            max-width: 1040px;
+            margin: 0 auto;
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, .06), transparent 8%, transparent 92%, rgba(0, 0, 0, .06)),
+                repeating-linear-gradient(0deg, rgba(0, 0, 0, .015) 0px, rgba(0, 0, 0, .015) 1px, transparent 2px, transparent 6px),
+                radial-gradient(700px 380px at 50% 25%, rgba(255, 255, 255, .22), transparent 55%),
+                linear-gradient(180deg, var(--paper), var(--paper-2));
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 70px var(--shadow);
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .book::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, .16),
+                    rgba(0, 0, 0, .04) 6%,
+                    transparent 10%,
+                    transparent 90%,
+                    rgba(0, 0, 0, .04) 94%,
+                    rgba(0, 0, 0, .16));
+            mix-blend-mode: multiply;
+            opacity: .7;
+        }
+
+        header {
+            padding: 40px 40px 22px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+        }
+
+        .seal {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .seal-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            border: 1px solid rgba(176, 139, 69, .55);
+            box-shadow: inset 0 0 0 2px rgba(176, 139, 69, .15), 0 10px 20px rgba(0, 0, 0, .12);
+            background:
+                radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .35), transparent 45%),
+                linear-gradient(180deg, rgba(176, 139, 69, .25), rgba(176, 139, 69, .10));
+            display: grid;
+            place-items: center;
+            color: var(--gold);
+            font-weight: 800;
+            letter-spacing: .02em;
+            font-family: var(--sans);
+        }
+
+        .seal small {
+            display: block;
+            color: var(--muted);
+            font-family: var(--sans);
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 34px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.45;
+            max-width: 92ch;
+        }
+
+        .rule {
+            margin-top: 22px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(176, 139, 69, .55), transparent);
+        }
+
+        main {
+            padding: 28px 40px 44px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .toc {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(43, 33, 22, .18);
+            background: rgba(255, 255, 255, .28);
+        }
+
+        .toc h3 {
+            margin: 0 0 8px;
+            font-family: var(--sans);
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .toc a {
+            color: var(--ink);
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(43, 33, 22, .35);
+        }
+
+        .toc a:hover {
+            color: var(--accent)
+        }
+
+        .toc ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .toc li {
+            margin: 6px 0
+        }
+
+        .chapter {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px dashed rgba(43, 33, 22, .25);
+        }
+
+        .chapter:first-of-type {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .chapter-title {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 0 10px;
+        }
+
+        .chapter-title h2 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: .02em;
+        }
+
+        .chapter-title .page {
+            font-family: var(--mono);
+            color: rgba(43, 33, 22, .55);
+            font-size: 12px;
+        }
+
+        p {
+            margin: 10px 0;
+            line-height: 1.65;
+            font-size: 16px;
+        }
+
+        .dropcap:first-letter {
+            float: left;
+            font-size: 54px;
+            line-height: .9;
+            padding: 6px 10px 0 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .blockquote {
+            margin: 14px 0 16px;
+            padding: 12px 14px;
+            border-left: 4px solid rgba(176, 139, 69, .55);
+            background: rgba(255, 255, 255, .35);
+            border-radius: 10px;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .note {
+            margin: 14px 0 18px;
+            padding: 12px 14px;
+            border: 1px solid rgba(35, 58, 43, .35);
+            background: rgba(35, 58, 43, .08);
+            border-radius: 12px;
+            color: var(--note);
+            font-family: var(--sans);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .offrp {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(35, 58, 43, .25);
+            background: rgba(35, 58, 43, .10);
+            color: #1f3326;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .callout {
+            margin: 14px 0 18px;
+            padding: 14px 14px;
+            border: 1px solid rgba(47, 90, 59, .35);
+            background: rgba(47, 90, 59, .06);
+            border-radius: 12px;
+        }
+
+        .callout.warn {
+            border-color: rgba(123, 47, 47, .35);
+            background: rgba(123, 47, 47, .06);
+        }
+
+        .callout-title {
+            font-family: var(--sans);
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .callout.warn .callout-title {
+            color: var(--accent2);
+        }
+
+        ul,
+        ol {
+            padding-left: 20px
+        }
+
+        li {
+            margin: 6px 0;
+            line-height: 1.55
+        }
+
+        .steps {
+            display: grid;
+            gap: 10px;
+            margin: 12px 0 18px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, .33);
+            border: 1px solid rgba(43, 33, 22, .18);
+            border-radius: 12px;
+            padding: 12px 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .05);
+        }
+
+        .step strong {
+            font-family: var(--sans);
+            letter-spacing: .02em;
+        }
+
+        .table-wrap {
+            margin: 14px 0 22px;
+            overflow: auto;
+            border-radius: 14px;
+            border: 1px solid rgba(43, 33, 22, .20);
+            background: rgba(255, 255, 255, .26);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, .06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 820px;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(180deg, rgba(176, 139, 69, .18), rgba(176, 139, 69, .08));
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 13px;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            padding: 12px 12px;
+            border-bottom: 1px solid rgba(43, 33, 22, .18);
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 11px 12px;
+            border-bottom: 1px solid rgba(43, 33, 22, .14);
+            vertical-align: top;
+            font-size: 15px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none
+        }
+
+        tbody tr:nth-child(odd) td {
+            background: rgba(255, 255, 255, .18);
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-family: var(--mono);
+            font-size: 12px;
+            border: 1px solid rgba(43, 33, 22, .22);
+            background: rgba(255, 255, 255, .35);
+            color: rgba(43, 33, 22, .85);
+            white-space: nowrap;
+        }
+
+        .pill.primary {
+            border-color: rgba(47, 90, 59, .55);
+            background: rgba(47, 90, 59, .12)
+        }
+
+        .pill.warn {
+            border-color: rgba(123, 47, 47, .45);
+            background: rgba(123, 47, 47, .08);
+            color: rgba(123, 47, 47, .95)
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .small {
+            font-size: 13px
+        }
+
+        .hr {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(43, 33, 22, .25), transparent);
+            margin: 20px 0;
+        }
+
+        footer {
+            padding: 18px 40px 30px;
+            border-top: 1px solid var(--border);
+            color: rgba(43, 33, 22, .65);
+            font-family: var(--sans);
+            font-size: 12px;
+            letter-spacing: .04em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 760px) {
+
+            header,
+            main,
+            footer {
+                padding-left: 18px;
+                padding-right: 18px
+            }
+
+            h1 {
+                font-size: 28px
+            }
+
+            .subtitle {
+                font-size: 15px
+            }
+
+            table {
+                min-width: 760px
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0
+            }
+
+            .book {
+                box-shadow: none;
+                border-radius: 0;
+                border: none
+            }
+
+            .book::before {
+                display: none
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none
+            }
+
+            thead th {
+                position: static
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <article class="book">
+        <header>
+            <div class="seal">
+                <div class="seal-badge">GC</div>
+                <div>
+                    <div
+                        style="font-family:var(--sans); font-weight:800; letter-spacing:.12em; text-transform:uppercase;">
+                        Grimório de Culinária
+                    </div>
+                    <small>Manual ON RP • Sistema de Comida • Tiers 1–3</small>
+                </div>
+            </div>
+
+            <h1>O FOGO É UMA FERRAMENTA</h1>
+            <p class="subtitle dropcap">
+                Este guia descreve como o mundo transforma caça e plantio em sustento e
+                <strong>bênçãos temporárias</strong>. Se você entende as <strong>bases</strong>, você entende a cozinha
+                inteira.
+                Aqui está tudo o que existe até o <strong>Tier 3</strong>: ingredientes, farinhas e comidas
+                (containers),
+                com forma de obtenção e o quanto buffa quando bem montado.
+            </p>
+
+            <div class="blockquote">
+                “Uma espada vence uma luta. Um prato vence uma campanha.”
+            </div>
+
+            <div class="toc" aria-label="Sumário">
+                <h3>Sumário</h3>
+                <ul>
+                    <li><a href="#bases">I. As Bases do Sistema</a></li>
+                    <li><a href="#fluxo">II. Fluxo Prático (do bruto ao buff)</a></li>
+                    <li><a href="#ingredientes">III. Ingredientes Refinados (T1–T3) por Atributo</a></li>
+                    <li><a href="#especiais">IV. Ingredientes Especiais (sem buff)</a></li>
+                    <li><a href="#farinhas">V. Grãos e Farinhas (T1–T3)</a></li>
+                    <li><a href="#comidas">VI. Comidas / Containers (T1–T3) — tabelas completas</a></li>
+                </ul>
+            </div>
+
+            <div class="rule"></div>
+        </header>
+
+        <main>
+            <!-- BASES -->
+            <section class="chapter" id="bases">
+                <div class="chapter-title">
+                    <h2>I. As Bases do Sistema</h2>
+                    <span class="page">Pág. 1</span>
+                </div>
+
+                <p class="dropcap">
+                    Antes de falar de pão, sopa ou torta, é preciso falar das três <strong>bases</strong>.
+                    No mundo, comida não é “só um item”: ela é um <strong>recipiente de atributos</strong>.
+                    Você não “crafta” o buff — você <strong>monta</strong> o buff com ingredientes.
+                </p>
+
+                <div class="callout">
+                    <div class="callout-title">Base 1 — base_ingredient (Ingrediente Bruto)</div>
+                    <p style="margin:0">
+                        Matéria-prima: veio da <strong>plantação</strong> ou da <strong>caça</strong>.
+                        Não é o buff em si — é o que vira buff depois de preparado.
+                    </p>
+                    <ul>
+                        <li><strong>Como usar:</strong> cortar com <strong>adaga</strong> (3–8 hits) para virar
+                            <em>refinado</em>.</li>
+                        <li><strong>Origem:</strong> 🌱 plantação / 🗡️ caça.</li>
+                    </ul>
+                </div>
+
+                <div class="callout">
+                    <div class="callout-title">Base 2 — base_refined (Ingrediente Refinado)</div>
+                    <p style="margin:0">
+                        O ingrediente preparado/cortado. É aqui que nascem os números:
+                        <span class="pill primary">buffStat</span>,
+                        <span class="pill primary">buffValue</span>,
+                        <span class="pill primary">buffDuration</span>.
+                    </p>
+                    <ul>
+                        <li><strong>Pode ser consumido direto</strong> (buff simples) <em>ou</em> usado dentro de um
+                            container.</li>
+                        <li><strong>Exemplos:</strong> “Tomate Fatiado”, “Carne Média Crua/Cozida”, “Champignon
+                            Fatiado”.</li>
+                    </ul>
+                </div>
+
+                <div class="callout">
+                    <div class="callout-title">Base 3 — base_container (Comida / Recipiente)</div>
+                    <p style="margin:0">
+                        A comida final: espeto, sopa, pizza, torta… Ela <strong>carrega</strong> ingredientes refinados
+                        e
+                        multiplica seus efeitos.
+                    </p>
+                    <ul>
+                        <li><strong>maxIngredients:</strong> quantos refinados cabem (slots).</li>
+                        <li><strong>attributeMultiplier:</strong> multiplica a <strong>potência</strong> do buff.</li>
+                        <li><strong>durationMultiplier:</strong> multiplica a <strong>duração</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="note">
+                    <span class="offrp">OFFRP</span>
+                    <strong>Regra prática (intuitiva para o jogador):</strong><br />
+                    <em>Buff final</em> ≈ (soma dos buffs dos ingredientes colocados) × <em>Attr Mult</em>.<br />
+                    <em>Duração final</em> ≈ (duração do ingrediente) × <em>Duration Mult</em>.<br />
+                    Se misturar atributos, cada atributo soma separadamente.
+                </div>
+            </section>
+
+            <!-- FLUXO -->
+            <section class="chapter" id="fluxo">
+                <div class="chapter-title">
+                    <h2>II. Fluxo Prático</h2>
+                    <span class="page">Pág. 2</span>
+                </div>
+
+                <p class="dropcap">
+                    O caminho do alimento é simples e repetível. Quem aprende uma vez, cozinha para sempre.
+                </p>
+
+                <ol class="steps" aria-label="Fluxo do sistema">
+                    <li class="step"><strong>1)</strong> Obtenha <strong>ingredientes brutos</strong> (🌱 plantação /
+                        🗡️ caça).</li>
+                    <li class="step"><strong>2)</strong> Use <strong>adaga</strong> (3–8 hits) → vira
+                        <strong>ingrediente refinado</strong> (dá buff).</li>
+                    <li class="step"><strong>3)</strong> Se o ingrediente permitir, faça <strong>maceração</strong> →
+                        vira <strong>farinha</strong> (base de receitas).</li>
+                    <li class="step"><strong>4)</strong> Faça o <strong>container</strong> na mesa (receita) → ele
+                        define slots e multiplicadores.</li>
+                    <li class="step"><strong>5)</strong> Coloque refinados dentro do container → <strong>comer</strong>
+                        → buffs de atributo.</li>
+                </ol>
+
+                <div class="callout warn">
+                    <div class="callout-title">AVISO DE COZINHA</div>
+                    <p class="small muted" style="margin:0;">
+                        A diferença entre “comer qualquer coisa” e “comer como um profissional” é:
+                        <strong>encher o container certo</strong> com o atributo que você quer.
+                    </p>
+                </div>
+            </section>
+
+            <!-- INGREDIENTES -->
+            <section class="chapter" id="ingredientes">
+                <div class="chapter-title">
+                    <h2>III. Ingredientes Refinados (Tiers 1–3) por Atributo</h2>
+                    <span class="page">Pág. 3</span>
+                </div>
+
+                <p class="dropcap">
+                    Cada atributo possui seu próprio “sabor”. Carnes para força, vegetais para leveza,
+                    raízes para resistência, cogumelos para foco e frutas para mente.
+                </p>
+
+                <div class="table-wrap" role="region" aria-label="Strength - T1 a T3" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="6">🔴 Strength — Carnes Vermelhas (Drop de Caça) • T1–T3</th>
+                            </tr>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Ingrediente (bruto)</th>
+                                <th>Refinado</th>
+                                <th>Buff</th>
+                                <th>Duração</th>
+                                <th>Como obter</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Carne Pequena</td>
+                                <td>Carne Pequena Crua/Cozida</td>
+                                <td>+3</td>
+                                <td>60s</td>
+                                <td>🗡️ Caça (animais pequenos)</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Carne Média</td>
+                                <td>Carne Média Crua/Cozida</td>
+                                <td>+6</td>
+                                <td>120s</td>
+                                <td>🗡️ Caça (animais médios)</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Carne Grande</td>
+                                <td>Carne Grande Crua/Cozida</td>
+                                <td>+9</td>
+                                <td>180s</td>
+                                <td>🗡️ Caça (animais grandes)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-wrap" role="region" aria-label="Dexterity - T1 a T3" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="6">🟡 Dexterity — Carnes Brancas (Drop de Caça) • T1–T3</th>
+                            </tr>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Ingrediente (bruto)</th>
+                                <th>Refinado</th>
+                                <th>Buff</th>
+                                <th>Duração</th>
+                                <th>Como obter</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Carne Branca Bruta</td>
+                                <td>Carne Branca Refinada</td>
+                                <td>+3</td>
+                                <td>60s</td>
+                                <td>🗡️ Caça (frangos, peixes)</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Carne Branca Bruta Limpa</td>
+                                <td>Carne Branca Refinada Limpa</td>
+                                <td>+6</td>
+                                <td>120s</td>
+                                <td>🗡️ Caça (aves, insetos)</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Carne Branca Bruta Fresca</td>
+                                <td>Carne Branca Refinada Fresca</td>
+                                <td>+9</td>
+                                <td>180s</td>
+                                <td>🗡️ Caça (peixes grandes)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-wrap" role="region" aria-label="Agility - T1 a T3" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="6">🟢 Agility — Vegetais (Plantação 🌱) • T1–T3</th>
+                            </tr>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Ingrediente (bruto)</th>
+                                <th>Refinado</th>
+                                <th>Buff</th>
+                                <th>Duração</th>
+                                <th>Como obter</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Alface</td>
+                                <td>Alface Fatiada</td>
+                                <td>+3</td>
+                                <td>60s</td>
+                                <td>🌱 Plantação (semente ✅)</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Tomate</td>
+                                <td>Tomate Fatiado</td>
+                                <td>+6</td>
+                                <td>120s</td>
+                                <td>🌱 Plantação (semente ✅)</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Abobrinha</td>
+                                <td>Abobrinha Fatiada</td>
+                                <td>+9</td>
+                                <td>180s</td>
+                                <td>🌱 Plantação (semente ✅)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-wrap" role="region" aria-label="Constitution - T1 a T3" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="7">🟠 Constitution — Raízes/Tubérculos (Plantação 🌱) • T1–T3</th>
+                            </tr>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Ingrediente (bruto)</th>
+                                <th>Refinado</th>
+                                <th>Buff</th>
+                                <th>Duração</th>
+                                <th>Farinha?</th>
+                                <th>Como obter</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Batata</td>
+                                <td>Batata Fatiada</td>
+                                <td>+3</td>
+                                <td>60s</td>
+                                <td>✅</td>
+                                <td>🌱 Plantação (semente ✅)</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Cenoura</td>
+                                <td>Cenoura Fatiada</td>
+                                <td>+6</td>
+                                <td>120s</td>
+                                <td>✅</td>
+                                <td>🌱 Plantação (semente ✅)</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Rabanete</td>
+                                <td>Rabanete Fatiado</td>
+                                <td>+9</td>
+                                <td>180s</td>
+                                <td>✅</td>
+                                <td>🌱 Plantação (semente ✅)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-wrap" role="region" aria-label="Focus - T1 a T3" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="6">🟣 Focus — Cogumelos (Plantação 🍄) • T1–T3</th>
+                            </tr>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Ingrediente (bruto)</th>
+                                <th>Refinado</th>
+                                <th>Buff</th>
+                                <th>Duração</th>
+                                <th>Como obter</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Champignon</td>
+                                <td>Champignon Fatiado</td>
+                                <td>+3</td>
+                                <td>60s</td>
+                                <td>🍄 Plantação (semente ✅)</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Portobello</td>
+                                <td>Portobello Fatiado</td>
+                                <td>+6</td>
+                                <td>120s</td>
+                                <td>🍄 Plantação (semente ✅)</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Shimeji</td>
+                                <td>Shimeji Fatiado</td>
+                                <td>+9</td>
+                                <td>180s</td>
+                                <td>🍄 Plantação (semente ✅)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-wrap" role="region" aria-label="Intelligence - T1 a T3" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="6">🔵 Intelligence — Frutas (Árvores 🌳) • T1–T3</th>
+                            </tr>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Ingrediente (bruto)</th>
+                                <th>Refinado</th>
+                                <th>Buff</th>
+                                <th>Duração</th>
+                                <th>Como obter</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Laranja</td>
+                                <td>Laranja Fatiada</td>
+                                <td>+3</td>
+                                <td>60s</td>
+                                <td>🌳 Plantação (semente ✅)</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Maçã Verde</td>
+                                <td>Maçã Verde Fatiada</td>
+                                <td>+6</td>
+                                <td>120s</td>
+                                <td>🌳 Plantação (semente ✅)</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Abacaxi / Cacto</td>
+                                <td>Abacaxi/Cacto Fatiado</td>
+                                <td>+9</td>
+                                <td>180s</td>
+                                <td>🌳 Plantação (semente ✅)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ESPECIAIS -->
+            <section class="chapter" id="especiais">
+                <div class="chapter-title">
+                    <h2>IV. Ingredientes Especiais (sem buff)</h2>
+                    <span class="page">Pág. 4</span>
+                </div>
+
+                <p class="dropcap">
+                    Há itens que não dão força nem foco, mas fazem a cozinha girar. Sal, leite e ovo
+                    são o “ferro e madeira” da culinária: sem eles, receitas travam.
+                </p>
+
+                <div class="table-wrap" role="region" aria-label="Ingredientes especiais" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>UniqueID</th>
+                                <th>Como obter</th>
+                                <th>Uso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sal</td>
+                                <td><span class="pill">ing_sal</span></td>
+                                <td>⛏️ Mineração (ix_vein_sal)</td>
+                                <td>Receitas de containers</td>
+                            </tr>
+                            <tr>
+                                <td>Ovo</td>
+                                <td><span class="pill">ing_ovo</span></td>
+                                <td>🐔 Galinhas</td>
+                                <td>Receitas de containers</td>
+                            </tr>
+                            <tr>
+                                <td>Leite</td>
+                                <td><span class="pill">leite</span></td>
+                                <td>🐄 Animais</td>
+                                <td>Tortas (e receitas maiores)</td>
+                            </tr>
+                            <tr>
+                                <td>Ossos</td>
+                                <td><span class="pill">ing_bone</span></td>
+                                <td>🗡️ Caça</td>
+                                <td>Componente</td>
+                            </tr>
+                            <tr>
+                                <td>Carne Salgada</td>
+                                <td><span class="pill">ing_carnesalgada</span></td>
+                                <td>🍳 Craft (carne + sal)</td>
+                                <td>Componente</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- FARINHAS -->
+            <section class="chapter" id="farinhas">
+                <div class="chapter-title">
+                    <h2>V. Grãos e Farinhas (T1–T3)</h2>
+                    <span class="page">Pág. 5</span>
+                </div>
+
+                <p class="dropcap">
+                    Farinha nasce de <strong>maceração</strong>. Ela não é buff direto: ela é a base das massas,
+                    biscoitos e pães. Até o Tier 3, as farinhas relevantes são as de raízes e o trigo.
+                </p>
+
+                <div class="callout">
+                    <div class="callout-title">Como fazer farinha</div>
+                    <ul style="margin:0">
+                        <li>Tenha o ingrediente que permite farinha (ex.: batata, cenoura, rabanete, trigo).</li>
+                        <li>Faça <strong>maceração</strong> → vira farinha correspondente.</li>
+                        <li>Use na mesa para craftar containers que pedem farinha.</li>
+                    </ul>
+                </div>
+
+                <div class="table-wrap" role="region" aria-label="Grãos e farinhas até Tier 3" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Origem</th>
+                                <th>Item</th>
+                                <th>Tier</th>
+                                <th>UniqueID</th>
+                                <th>Semente</th>
+                                <th>Farinha gerada</th>
+                                <th>Uso principal (T1–T3)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🌱 Raízes</td>
+                                <td>Batata</td>
+                                <td>1</td>
+                                <td class="muted">—</td>
+                                <td>✅</td>
+                                <td><span class="pill">farinha_batata</span></td>
+                                <td>Biscoito Batata (T1)</td>
+                            </tr>
+                            <tr>
+                                <td>🌱 Raízes</td>
+                                <td>Cenoura</td>
+                                <td>2</td>
+                                <td class="muted">—</td>
+                                <td>✅</td>
+                                <td><span class="pill">farinha_cenoura</span></td>
+                                <td>Biscoito Cenoura (T2)</td>
+                            </tr>
+                            <tr>
+                                <td>🌱 Raízes</td>
+                                <td>Rabanete</td>
+                                <td>3</td>
+                                <td class="muted">—</td>
+                                <td>✅</td>
+                                <td><span class="pill">farinha_rabanete</span></td>
+                                <td>Biscoito Rabanete (T3)</td>
+                            </tr>
+                            <tr>
+                                <td>🌾 Grão</td>
+                                <td>Trigo</td>
+                                <td>2</td>
+                                <td><span class="pill">trigo</span></td>
+                                <td>✅</td>
+                                <td><span class="pill">farinha_trigo</span></td>
+                                <td>Torta (T3), Pão de Trigo (T3)</td>
+                            </tr>
+                            <tr>
+                                <td>🌾 Grão</td>
+                                <td>Arroz</td>
+                                <td>3</td>
+                                <td><span class="pill">arroz</span></td>
+                                <td>✅</td>
+                                <td><span class="pill">farinha_arroz</span> <span class="pill warn">farinha tier
+                                        4</span></td>
+                                <td class="muted">Entra forte a partir do Tier 4 (fora deste manual)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <span class="offrp">OFFRP</span>
+                    Mesmo que o grão exista no Tier 3 (arroz), a farinha dele está marcada como Tier 4 no sistema.
+                    Por isso, as receitas de Tier 1–3 focam nas farinhas de raízes e no trigo.
+                </div>
+            </section>
+
+            <!-- COMIDAS / CONTAINERS -->
+            <section class="chapter" id="comidas">
+                <div class="chapter-title">
+                    <h2>VI. Comidas / Containers (Tiers 1–3)</h2>
+                    <span class="page">Pág. 6</span>
+                </div>
+
+                <p class="dropcap">
+                    Cada comida abaixo é um <strong>container</strong>: ela define quantos ingredientes refinados cabem
+                    e como
+                    ela multiplica potência e duração. As tabelas já mostram o “quanto buffa” quando o recipiente está
+                    <strong>cheio</strong> com ingredientes do mesmo Tier.
+                </p>
+
+                <div class="callout">
+                    <div class="callout-title">Como ler “Buff (cheio)”</div>
+                    <p class="small muted" style="margin:0">
+                        Para referência rápida, consideramos ingredientes com os valores padrão:
+                        <span class="pill">T1 = +3 / 60s</span>
+                        <span class="pill">T2 = +6 / 120s</span>
+                        <span class="pill">T3 = +9 / 180s</span>.
+                        <br />Buff (cheio) = (slots × buff do ingrediente) × Attr Mult.
+                        Duração = (duração do ingrediente) × Duration Mult.
+                    </p>
+                </div>
+
+                <div class="table-wrap" role="region" aria-label="Containers Tier 1 a 3" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Comida / Container</th>
+                                <th>Como obter (receita na mesa)</th>
+                                <th>Slots</th>
+                                <th>Multiplicadores</th>
+                                <th>Hunger</th>
+                                <th>Buff (cheio) — T1 / T2 / T3</th>
+                                <th>Duração — T1 / T2 / T3</th>
+                                <th>Notas RP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- TIER 1 -->
+                            <tr>
+                                <td>1</td>
+                                <td><strong>Espeto</strong></td>
+                                <td>1× madeira</td>
+                                <td>2</td>
+                                <td><span class="pill">Attr 0.9×</span> <span class="pill">Dur 0.9×</span></td>
+                                <td>10</td>
+                                <td>5.4 / 10.8 / 16.2</td>
+                                <td>54s / 108s / 162s</td>
+                                <td class="muted">Comida de estrada: simples, rápida, confiável.</td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td><strong>Embrulho</strong></td>
+                                <td>2× linho</td>
+                                <td>2</td>
+                                <td><span class="pill">Attr 1.0×</span> <span class="pill">Dur 0.8×</span></td>
+                                <td>10</td>
+                                <td>6 / 12 / 18</td>
+                                <td>48s / 96s / 144s</td>
+                                <td class="muted">Bom para “levar no bolso”, mas dura menos.</td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td><strong>Biscoito Batata</strong></td>
+                                <td>1× <span class="pill">farinha_batata</span></td>
+                                <td>1</td>
+                                <td><span class="pill">Attr 1.2×</span> <span class="pill">Dur 1.2×</span></td>
+                                <td>10</td>
+                                <td>3.6 / 7.2 / 10.8</td>
+                                <td>72s / 144s / 216s</td>
+                                <td class="muted">Pouco volume, mas “melhorado” pelo preparo.</td>
+                            </tr>
+
+                            <!-- TIER 2 -->
+                            <tr>
+                                <td>2</td>
+                                <td><strong>Pão Rústico</strong></td>
+                                <td>1× sal + 1× ovo</td>
+                                <td>2</td>
+                                <td><span class="pill">Attr 0.9×</span> <span class="pill">Dur 0.9×</span></td>
+                                <td>10</td>
+                                <td>5.4 / 10.8 / 16.2</td>
+                                <td>54s / 108s / 162s</td>
+                                <td class="muted">Pão de aldeia: fácil, depende de sal e galinhas.</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>Sopa</strong></td>
+                                <td>1× sal + 1× tomate_cortado</td>
+                                <td>3</td>
+                                <td><span class="pill">Attr 1.0×</span> <span class="pill">Dur 1.0×</span></td>
+                                <td>20</td>
+                                <td>9 / 18 / 27</td>
+                                <td>60s / 120s / 180s</td>
+                                <td class="muted">Conforto e controle: ótimo para “buffar com intenção”.</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>Pizza</strong></td>
+                                <td>2× sal + 2× ovo</td>
+                                <td>3</td>
+                                <td><span class="pill">Attr 1.2×</span> <span class="pill">Dur 1.0×</span></td>
+                                <td>20</td>
+                                <td>10.8 / 21.6 / 32.4</td>
+                                <td>60s / 120s / 180s</td>
+                                <td class="muted">Exige recursos, mas entrega potência.</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>Biscoito Cenoura</strong></td>
+                                <td>2× <span class="pill">farinha_cenoura</span></td>
+                                <td>1</td>
+                                <td><span class="pill">Attr 1.4×</span> <span class="pill">Dur 1.4×</span></td>
+                                <td>20</td>
+                                <td>4.2 / 8.4 / 12.6</td>
+                                <td>84s / 168s / 252s</td>
+                                <td class="muted">Biscoito “técnico”: buffa e dura mais.</td>
+                            </tr>
+
+                            <!-- TIER 3 -->
+                            <tr>
+                                <td>3</td>
+                                <td><strong>Torta</strong></td>
+                                <td>2× <span class="pill">farinha_trigo</span> + 2× leite</td>
+                                <td>3</td>
+                                <td><span class="pill">Attr 1.2×</span> <span class="pill">Dur 2.0×</span></td>
+                                <td>20</td>
+                                <td>10.8 / 21.6 / 32.4</td>
+                                <td>120s / 240s / 360s</td>
+                                <td class="muted">A favorita de campanha: potência boa e duração excelente.</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><strong>Biscoito Rabanete</strong></td>
+                                <td>2× <span class="pill">farinha_rabanete</span> + 2× <span
+                                        class="pill">farinha_trigo</span></td>
+                                <td>1</td>
+                                <td><span class="pill">Attr 2.0×</span> <span class="pill">Dur 2.0×</span></td>
+                                <td>30</td>
+                                <td>6 / 12 / 18</td>
+                                <td>120s / 240s / 360s</td>
+                                <td class="muted">Um slot, mas multiplicação bruta — “dose concentrada”.</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><strong>Pão de Trigo</strong></td>
+                                <td>1× <span class="pill">farinha_trigo</span> + 1× sal</td>
+                                <td>2</td>
+                                <td><span class="pill primary">Attr 1.5×</span> <span class="pill">Dur 0.8×</span></td>
+                                <td>20</td>
+                                <td>9 / 18 / 27</td>
+                                <td>48s / 96s / 144s</td>
+                                <td class="muted">Pico de potência rápido: ótimo “pré-luta”.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="hr"></div>
+
+                <div class="callout warn">
+                    <div class="callout-title">DICA DE META (RP FRIENDLY)</div>
+                    <ul style="margin:0">
+                        <li><strong>Buff longo:</strong> prefira <strong>Torta</strong> (Dur 2.0×).</li>
+                        <li><strong>Buff forte e rápido:</strong> prefira <strong>Pão de Trigo</strong> (Attr 1.5×).
+                        </li>
+                        <li><strong>Buff concentrado:</strong> <strong>Biscoito Rabanete</strong> (Attr/Dur 2.0×, 1
+                            slot).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <p class="small muted">
+                Documento focado em Tier 1–3. Quando você quiser, eu gero uma edição “Tiers 1–5” no mesmo formato,
+                com Pastelão/Empadão e farinhas avançadas.
+            </p>
+        </main>
+
+        <footer>
+            <span>Guilda dos Aventureiros • Arquivo de Suprimentos • Manual de Culinária (T1–T3)</span>
+            <span>Impressão: Ctrl+P • Recomendado: A4 • Margens padrão</span>
+        </footer>
+    </article>
+</body>
+
+</html>

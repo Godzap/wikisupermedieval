@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Compêndio Básico de Alquimia — Triângulo da Confederação dos Pesquisadores</title>
+  <style>
+    :root{
+      --ink:#2b2116;
+      --muted:#5a4630;
+      --gold:#b08b45;
+      --paper:#efe3c8;
+      --paper-2:#e7d8b8;
+      --border:rgba(43,33,22,.25);
+      --shadow: rgba(0,0,0,.12);
+
+      --accent:#2f5a3b;
+      --accent2:#7b2f2f;
+      --note:#233a2b;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:var(--serif);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(255,255,255,.30), transparent 60%),
+        radial-gradient(900px 500px at 80% 30%, rgba(255,255,255,.18), transparent 55%),
+        linear-gradient(180deg, #1a1510, #0f0c09 55%, #0a0806);
+      padding:32px 14px;
+    }
+
+    .book{
+      max-width: 1040px;
+      margin: 0 auto;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.06), transparent 8%, transparent 92%, rgba(0,0,0,.06)),
+        repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0px, rgba(0,0,0,.015) 1px, transparent 2px, transparent 6px),
+        radial-gradient(700px 380px at 50% 25%, rgba(255,255,255,.22), transparent 55%),
+        linear-gradient(180deg, var(--paper), var(--paper-2));
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 70px var(--shadow);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+    .book::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(90deg,
+          rgba(0,0,0,.16),
+          rgba(0,0,0,.04) 6%,
+          transparent 10%,
+          transparent 90%,
+          rgba(0,0,0,.04) 94%,
+          rgba(0,0,0,.16)
+        );
+      mix-blend-mode:multiply;
+      opacity:.7;
+    }
+
+    header{
+      padding: 40px 40px 22px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .seal{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+    .seal-badge{
+      width:46px;height:46px;border-radius:14px;
+      border:1px solid rgba(176,139,69,.55);
+      box-shadow: inset 0 0 0 2px rgba(176,139,69,.15), 0 10px 20px rgba(0,0,0,.12);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 45%),
+        linear-gradient(180deg, rgba(176,139,69,.25), rgba(176,139,69,.10));
+      display:grid;place-items:center;
+      color:var(--gold);
+      font-weight: 800;
+      letter-spacing:.02em;
+      font-family:var(--sans);
+    }
+    .seal small{
+      display:block;color:var(--muted);font-family:var(--sans);
+      letter-spacing:.08em;text-transform:uppercase;font-size: 11px;margin-top:2px;
+    }
+
+    h1{margin:0;font-size:34px;letter-spacing:.04em;text-transform:uppercase;}
+    .subtitle{margin:10px 0 0;color:var(--muted);font-size:16px;line-height:1.45;max-width:92ch;}
+    .rule{margin-top:22px;height:1px;background:linear-gradient(90deg, transparent, rgba(176,139,69,.55), transparent);}
+
+    main{padding: 28px 40px 44px; position:relative; z-index:1;}
+
+    .toc{
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(43,33,22,.18);
+      background: rgba(255,255,255,.28);
+    }
+    .toc h3{
+      margin: 0 0 8px;
+      font-family: var(--sans);
+      letter-spacing:.08em;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted rgba(43,33,22,.35);}
+    .toc a:hover{color:var(--accent)}
+    .toc ul{margin:0;padding-left:18px;}
+    .toc li{margin:6px 0;line-height:1.4}
+
+    .chapter{margin-top:24px;padding-top:22px;border-top:1px dashed rgba(43,33,22,.25);}
+    .chapter:first-of-type{margin-top:0;padding-top:0;border-top:none;}
+    .chapter-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;}
+    .chapter-title h2{margin:0;font-size:22px;letter-spacing:.02em;}
+    .chapter-title .page{font-family:var(--mono);color:rgba(43,33,22,.55);font-size:12px;}
+
+    p{margin:10px 0;line-height:1.65;font-size:16px;}
+    .dropcap:first-letter{
+      float:left;font-size:54px;line-height:.9;
+      padding:6px 10px 0 0;color:var(--accent);font-weight:700;
+    }
+
+    .blockquote{
+      margin:14px 0 16px;padding:12px 14px;
+      border-left:4px solid rgba(176,139,69,.55);
+      background: rgba(255,255,255,.35);
+      border-radius: 10px;color: var(--muted);font-style: italic;
+    }
+
+    .callout{
+      margin:14px 0 18px;padding:14px 14px;
+      border: 1px solid rgba(47,90,59,.35);
+      background: rgba(47,90,59,.06);
+      border-radius: 12px;
+    }
+    .callout.warn{border-color: rgba(123,47,47,.35); background: rgba(123,47,47,.06);}
+    .callout-title{
+      font-family: var(--sans);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .callout.warn .callout-title{color: var(--accent2);}
+
+    .note{
+      margin:14px 0 18px;padding:12px 14px;
+      border: 1px solid rgba(35,58,43,.35);
+      background: rgba(35,58,43,.08);
+      border-radius: 12px;
+      color: var(--note);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .offrp{
+      display:inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(35,58,43,.25);
+      background: rgba(35,58,43,.10);
+      color: #1f3326;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    ul,ol{padding-left:20px}
+    li{margin:6px 0;line-height:1.55}
+
+    .steps{
+      display:grid;gap:10px;margin:12px 0 18px;padding:0;list-style:none;
+    }
+    .step{
+      background: rgba(255,255,255,.33);
+      border: 1px solid rgba(43,33,22,.18);
+      border-radius: 12px;
+      padding: 12px 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.05);
+    }
+    .step strong{font-family:var(--sans);letter-spacing:.02em;}
+
+    .table-wrap{
+      margin:14px 0 22px;
+      overflow:auto;
+      border-radius: 14px;
+      border: 1px solid rgba(43,33,22,.20);
+      background: rgba(255,255,255,.26);
+      box-shadow: 0 10px 26px rgba(0,0,0,.06);
+    }
+    table{width:100%;border-collapse:collapse;min-width:860px;}
+    thead th{
+      position:sticky;top:0;
+      background: linear-gradient(180deg, rgba(176,139,69,.18), rgba(176,139,69,.08));
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing:.06em;
+      text-transform: uppercase;
+      padding: 12px 12px;
+      border-bottom: 1px solid rgba(43,33,22,.18);
+      text-align:left;
+      white-space:nowrap;
+    }
+    tbody td{
+      padding:11px 12px;
+      border-bottom: 1px solid rgba(43,33,22,.14);
+      vertical-align:top;
+      font-size: 15px;
+    }
+    tbody tr:last-child td{border-bottom:none}
+    tbody tr:nth-child(odd) td{background: rgba(255,255,255,.18);}
+
+    .pill{
+      display:inline-block;
+      padding:2px 10px;
+      border-radius:999px;
+      font-family:var(--mono);
+      font-size:12px;
+      border:1px solid rgba(43,33,22,.22);
+      background: rgba(255,255,255,.35);
+      color: rgba(43,33,22,.85);
+      white-space:nowrap;
+    }
+    .pill.primary{border-color: rgba(47,90,59,.55); background: rgba(47,90,59,.12)}
+    .pill.warn{border-color: rgba(123,47,47,.45); background: rgba(123,47,47,.08); color: rgba(123,47,47,.95)}
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .card{
+      border:1px solid rgba(43,33,22,.18);
+      background: rgba(255,255,255,.30);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.05);
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-family: var(--sans);
+      font-size: 14px;
+      letter-spacing:.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hr{height:1px;background: linear-gradient(90deg, transparent, rgba(43,33,22,.25), transparent);margin:20px 0;}
+
+    /* Placeholder da imagem (você troca depois) */
+    .img-slot{
+      margin: 12px 0 18px;
+      border-radius: 14px;
+      border: 1px dashed rgba(43,33,22,.35);
+      background: rgba(255,255,255,.20);
+      padding: 12px;
+    }
+    .img-slot .label{
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .img-slot .box{
+      height: 260px;
+      border-radius: 12px;
+      border: 1px solid rgba(43,33,22,.18);
+      background:
+        repeating-linear-gradient(45deg, rgba(0,0,0,.06) 0px, rgba(0,0,0,.06) 8px, rgba(255,255,255,.14) 8px, rgba(255,255,255,.14) 16px);
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding: 16px;
+      color: rgba(43,33,22,.7);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    footer{
+      padding: 18px 40px 30px;
+      border-top: 1px solid var(--border);
+      color: rgba(43,33,22,.65);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing:.04em;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    @media (max-width: 760px){
+      header, main, footer{padding-left: 18px; padding-right: 18px}
+      h1{font-size: 28px}
+      .subtitle{font-size: 15px}
+      .grid{grid-template-columns:1fr}
+      table{min-width: 760px}
+      .img-slot .box{height: 220px}
+    }
+
+    @media print{
+      body{background:#fff; padding: 0}
+      .book{box-shadow:none; border-radius:0; border: none}
+      .book::before{display:none}
+      a{color: inherit; text-decoration:none}
+      thead th{position: static}
+    }
+  </style>
+</head>
+
+<body>
+  <article class="book">
+    <header>
+      <div class="seal">
+        <div class="seal-badge">BA</div>
+        <div>
+          <div style="font-family:var(--sans); font-weight:800; letter-spacing:.12em; text-transform:uppercase;">
+            Compêndio Básico de Alquimia
+          </div>
+          <small>Livro de Campo • Triângulo da Confederação dos Pesquisadores</small>
+        </div>
+      </div>
+
+      <h1>O BÁSICO DO FRASCO</h1>
+      <p class="subtitle dropcap">
+        Se você chegou até aqui, ou tem coragem, ou não tem bom senso. Ambos servem à alquimia.
+        Este manuscrito não pretende revelar todos os segredos — isso seria desonesto e, pior, perigoso.
+        Pretende, sim, ensinar o fundamento: <strong>elementos</strong>, <strong>coeficientes</strong> e <strong>interações</strong>.
+        O resto… o resto você conquista em estrada, ferida e descoberta.
+      </p>
+
+      <div class="blockquote">
+        “Uma poção não é uma receita. É uma escolha — e toda escolha cobra o seu preço.”
+      </div>
+
+      <div class="toc" aria-label="Sumário">
+        <h3>Sumário</h3>
+        <ul>
+          <li><a href="#cap1">I. Os Sete Princípios (5 básicos + 2 arcanos)</a></li>
+          <li><a href="#cap2">II. A Roda de Reações (vence / impulsiona)</a></li>
+          <li><a href="#cap3">III. Preparos: Mistura, Poção Vazia e Estação</a></li>
+          <li><a href="#cap4">IV. Coeficiente de Potência e Intervalos</a></li>
+          <li><a href="#cap5">V. Como Alterar Coeficientes (conversão e anulação)</a></li>
+          <li><a href="#cap6">VI. Yin e Yang: o Arcano Obrigatório</a></li>
+          <li><a href="#cap7">VII. Catálogo Inicial: Ingredientes Comuns e seus Coeficientes</a></li>
+          <li><a href="#cap8">VIII. Encerramento e Assinatura</a></li>
+        </ul>
+      </div>
+
+      <div class="rule"></div>
+    </header>
+
+    <main>
+      <!-- CAP 1 -->
+      <section class="chapter" id="cap1">
+        <div class="chapter-title">
+          <h2>I. Os Sete Princípios</h2>
+          <span class="page">Pág. 1</span>
+        </div>
+
+        <p class="dropcap">
+          Na alquimia, o mundo fala por sete vozes. Cinco são forças que mexem com corpo e combate:
+          <strong>Fogo</strong>, <strong>Vento</strong>, <strong>Raio</strong>, <strong>Terra</strong> e <strong>Água</strong>.
+          Duas são de intenção e selo: <strong>Yin</strong> e <strong>Yang</strong>.
+          Você pode ignorar reis, ignorar templos, ignorar guerra — mas não pode ignorar os sete princípios.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Os 5 Elementos Básicos</h3>
+            <ul style="margin:0">
+              <li><strong>Fogo</strong> — <strong>dano</strong> e <strong>debuff</strong>. Queima, corrói, castiga.</li>
+              <li><strong>Vento</strong> — <strong>movimentação</strong>. Passos leves, alcance, reposicionamento.</li>
+              <li><strong>Raio</strong> — <strong>buff</strong>. Impulso, reflexo, aceleração de estado.</li>
+              <li><strong>Terra</strong> — <strong>tank</strong>. Pele, ossos, endurecimento, estabilidade.</li>
+              <li><strong>Água</strong> — <strong>controle</strong>. Lentidão, travas, condução e domínio do fluxo.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Os 2 Elementos Arcanos</h3>
+            <ul style="margin:0">
+              <li><strong>Yin</strong> — ideia e conceito. Efeitos sutis, mentais, refinados.</li>
+              <li><strong>Yang</strong> — manifestação e carne. Efeitos brutos, literais e perigosos.</li>
+            </ul>
+            <div class="note" style="margin:12px 0 0;">
+              <span class="offrp">OFFRP</span>
+              Ao final de toda poção você deve escolher um arcano (Yin ou Yang). Sem isso, a poção não “fecha”.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAP 2 -->
+      <section class="chapter" id="cap2">
+        <div class="chapter-title">
+          <h2>II. A Roda de Reações</h2>
+          <span class="page">Pág. 2</span>
+        </div>
+
+        <p class="dropcap">
+          Elementos não são “amigos” nem “inimigos”. São regras. O frasco não debate — ele obedece.
+          Em campo, eu descrevo as reações com duas palavras simples:
+          <strong>vence</strong> (anula quando em par direto) e <strong>impulsiona</strong> (converte em favor do outro).
+        </p>
+
+        <div class="callout">
+          <div class="callout-title">Interações completas do servidor</div>
+          <p class="small muted" style="margin:0">
+            Notação: <span class="pill warn">-</span> é <strong>vence</strong>;
+            <span class="pill primary">+</span> é <strong>impulsiona</strong>.
+          </p>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Tabela de interações elementais" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Elemento</th>
+                <th>Vence ( - )</th>
+                <th>Impulsiona ( + )</th>
+                <th>Leitura no frasco</th>
+                <th>Uso prático (RP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fogo</strong></td>
+                <td>Água</td>
+                <td>Raio</td>
+                <td>Água apaga Fogo (anulação); Raio “acende” e alimenta Fogo (conversão).</td>
+                <td>Controle de dano/debuff: domar excesso com Água ou acelerar com Raio.</td>
+              </tr>
+              <tr>
+                <td><strong>Vento</strong></td>
+                <td>Fogo</td>
+                <td>Terra</td>
+                <td>Fogo consome Vento; Vento fortalece Terra ao converter-se em firmeza.</td>
+                <td>Evitar mobilidade “queimada”; usar Vento para reforçar tank em perseguições.</td>
+              </tr>
+              <tr>
+                <td><strong>Raio</strong></td>
+                <td>Terra</td>
+                <td>Água</td>
+                <td>Terra “aterrra” Raio; Raio converte-se em Água para ampliar controle.</td>
+                <td>Conter buffs instáveis com Terra; ou transformar impulso em domínio do campo.</td>
+              </tr>
+              <tr>
+                <td><strong>Terra</strong></td>
+                <td>Vento</td>
+                <td>Fogo</td>
+                <td>Vento desestabiliza Terra; Terra se “forja” quando Fogo é convertido nela.</td>
+                <td>Evitar tank que não acompanha; endurecer com Fogo quando o combate exige.</td>
+              </tr>
+              <tr>
+                <td><strong>Água</strong></td>
+                <td>Raio</td>
+                <td>Vento</td>
+                <td>Raio desfaz Água; Água ganha alcance quando Vento é convertido nela.</td>
+                <td>Anular buffs (Raio) e espalhar controle com Vento.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="blockquote">
+          “Você não cria do nada. Você redistribui. Vencer e impulsionar são as duas alavancas do alquimista.”
+        </div>
+      </section>
+
+      <!-- CAP 3 -->
+      <section class="chapter" id="cap3">
+        <div class="chapter-title">
+          <h2>III. Preparos: Mistura, Poção Vazia e Estação</h2>
+          <span class="page">Pág. 3</span>
+        </div>
+
+        <p class="dropcap">
+          Se você quer poções, comece pelo óbvio: sem frasco, não há destino. O processo correto impede acidentes —
+          e impede que você culpe o mundo por erros seus. Para começar, você vai precisar de uma Mesa de Alquimia, que pode ser feita na mochila, uma Estação de Poções, que deve ser feita na Mesa de Alquimia e um Almofariz e Pistilo, que é feita na mesa de Manufatura.
+        </p>
+
+        <ol class="steps" aria-label="Fluxo do sistema de poções">
+          <li class="step"><strong>1)</strong> Crie uma <strong>Mistura de Poção</strong> através da maceração de <strong>Linho</strong> e <strong>Asa de Inseto</strong>.</li>
+          <li class="step"><strong>2)</strong> Na <strong>Mesa de Alquimia</strong>, use a mistura para criar uma <strong>Poção Vazia</strong>.</li>
+          <li class="step"><strong>3)</strong> Leve a poção vazia à <strong>Estação de Poção</strong> e escolha o elemento básico inicial: <strong>Fogo/Vento/Raio/Terra/Água</strong>.</li>
+          <li class="step"><strong>4)</strong> Adicione ingredientes até atingir o coeficiente desejado (ajustando por reações).</li>
+          <li class="step"><strong>5)</strong> Para <strong>fechar</strong> a poção, adicione obrigatoriamente um arcano: <strong>Yin</strong> ou <strong>Yang</strong>.</li>
+          <li class="step"><strong>6)</strong> Beba — e lide com o que você mesmo convocou.</li>
+        </ol>
+
+        <div class="note">
+          <span class="offrp">OFFRP</span>
+          Sem Mistura → sem poção vazia. Sem Arcano → poção não conclui.
+        </div>
+      </section>
+
+      <!-- CAP 4 -->
+      <section class="chapter" id="cap4">
+        <div class="chapter-title">
+          <h2>IV. Coeficiente de Potência e Intervalos</h2>
+          <span class="page">Pág. 4</span>
+        </div>
+
+        <p class="dropcap">
+          Todo ingrediente carrega um <strong>coeficiente</strong>. Pense nisso como “quanto do elemento” aquele item oferece ao frasco.
+          E não se engane: coeficiente não muda apenas a força — muda o tipo de consequência.
+        </p>
+
+        <div class="table-wrap" role="region" aria-label="Tabela de faixas de coeficiente" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Faixa de coeficiente</th>
+                <th>Leitura (RP)</th>
+                <th>Exemplo (Água / Controle)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>10–20</td>
+                <td>Truque / efeito menor</td>
+                <td>Umidade, leve travamento, resfriar passos, pequenas conduções.</td>
+              </tr>
+              <tr>
+                <td>30–50</td>
+                <td>Utilidade real</td>
+                <td>Controle consistente, névoa curta, lentidão útil, travas de zona.</td>
+              </tr>
+              <tr>
+                <td>60–80</td>
+                <td>Milagre de batalha</td>
+                <td>Controle amplo, domínio de corredor, anulação de avanço, pânico.</td>
+              </tr>
+              <tr>
+                <td>90+</td>
+                <td>Fenômeno</td>
+                <td>Campo de controle severo, “maré” de travas, domínio territorial.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-title">CUIDADO</div>
+          <p class="small muted" style="margin:0">
+            Quanto maior o coeficiente, maior a cobrança do frasco — e maior o risco, sobretudo com <strong>Yang</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- CAP 5 -->
+      <section class="chapter" id="cap5">
+        <div class="chapter-title">
+          <h2>V. Como Alterar Coeficientes</h2>
+          <span class="page">Pág. 5</span>
+        </div>
+
+        <p class="dropcap">
+          A maior mentira que um iniciante conta para si mesmo é esta: “eu vou resolver na força”. Não vai.
+          Coeficiente se altera na <strong>regra</strong>, não na vontade. No seu frasco há dois caminhos:
+          <strong>anulação</strong> (quando um elemento vence o outro) e <strong>conversão</strong> (quando um elemento impulsiona o outro).
+        </p>
+
+        <div class="img-slot" aria-label="Local reservado para imagem do diagrama elemental">
+          <div class="label">Figura (adicione sua imagem aqui depois)</div>
+          <div class="box">
+            SUBSTITUA ESTE BLOCO POR UMA &lt;img src="..."&gt;<br/>
+            Sugestão: diagrama da roda/estrela elemental do servidor.
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Anulação (vence): subtração até zerar</div>
+          <p class="small muted" style="margin:0">
+            Quando um par está em estado de “vence”, os coeficientes se enfrentam diretamente e <strong>se subtraem</strong>.
+            Se forem iguais, ambos somem. Se um for maior, sobra apenas a diferença do vencedor.
+          </p>
+          <ul class="small" style="margin:10px 0 0;">
+            <li><strong>Fogo</strong> é vencido por <strong>Água</strong> → (Fogo ↔ Água se anulam por subtração)</li>
+            <li><strong>Vento</strong> é vencido por <strong>Fogo</strong> → (Vento ↔ Fogo se anulam por subtração)</li>
+            <li><strong>Raio</strong> é vencido por <strong>Terra</strong> → (Raio ↔ Terra se anulam por subtração)</li>
+            <li><strong>Terra</strong> é vencida por <strong>Vento</strong> → (Terra ↔ Vento se anulam por subtração)</li>
+            <li><strong>Água</strong> é vencida por <strong>Raio</strong> → (Água ↔ Raio se anulam por subtração)</li>
+          </ul>
+          <p class="small muted" style="margin:10px 0 0">
+            Exemplo: <strong>Água 10 + Fogo 10 = 0</strong> (anulação perfeita).
+          </p>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Conversão (impulsiona): o coeficiente “vira” o alvo</div>
+          <p class="small muted" style="margin:0">
+            Quando um elemento impulsiona outro, o coeficiente do impulsionador <strong>não some</strong> — ele é
+            <strong>convertido</strong> para o elemento-alvo e somado nele. É assim que você “aumenta” um elemento sem ter mais ingrediente dele.
+          </p>
+          <ul class="small" style="margin:10px 0 0;">
+            <li><strong>Fogo</strong> impulsiona <strong>Raio</strong> → Fogo vira Raio</li>
+            <li><strong>Vento</strong> impulsiona <strong>Terra</strong> → Vento vira Terra</li>
+            <li><strong>Raio</strong> impulsiona <strong>Água</strong> → Raio vira Água</li>
+            <li><strong>Terra</strong> impulsiona <strong>Fogo</strong> → Terra vira Fogo</li>
+            <li><strong>Água</strong> impulsiona <strong>Vento</strong> → Água vira Vento</li>
+          </ul>
+          <p class="small muted" style="margin:10px 0 0">
+            Exemplo: <strong>Raio 10 + Fogo 10 = Fogo 20</strong> (porque Fogo impulsiona Raio? Não — aqui a regra aplicada é:
+            quando <strong>Raio impulsiona Fogo</strong>, Raio vira Fogo e soma. Use sempre a tabela acima para checar o par correto.)
+          </p>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-title">Regra de campo</div>
+          <p class="small muted" style="margin:0">
+            Se você quer “limpar” excesso, traga o elemento que <strong>vence</strong> o seu. Se você quer “crescer” um elemento com pouco recurso,
+            traga o elemento que <strong>impulsiona</strong> o seu e converta.
+          </p>
+        </div>
+      </section>
+
+      <!-- CAP 6 -->
+      <section class="chapter" id="cap6">
+        <div class="chapter-title">
+          <h2>VI. Yin e Yang: o Arcano Obrigatório</h2>
+          <span class="page">Pág. 6</span>
+        </div>
+
+        <p class="dropcap">
+          Depois dos cinco, vem o selo. Sem Yin ou Yang, a poção é só um caldo indeciso. O arcano decide
+          <strong>como</strong> o elemento se manifesta.
+        </p>
+
+        <div class="table-wrap" role="region" aria-label="Tabela Yin e Yang" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Arcano</th>
+                <th>Natureza</th>
+                <th>O que costuma afetar</th>
+                <th>Risco</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Yin</strong></td>
+                <td>Conceito. Subtil, mental, “inteligente”.</td>
+                <td>Percepção, foco, clareza, aprimoramentos temporários.</td>
+                <td>Baixo a moderado.</td>
+              </tr>
+              <tr>
+                <td><strong>Yang</strong></td>
+                <td>Manifestação. Bruto, literal, corporal.</td>
+                <td>Força física, resistência, impacto direto e visível.</td>
+                <td class="muted"><strong>Moderado a alto</strong> (volátil).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="blockquote">
+          “Yang não é ‘melhor’. Yang é mais. Mais poder, mais custo, mais chance de dar errado.”
+        </div>
+      </section>
+
+      <!-- CAP 7 -->
+      <section class="chapter" id="cap7">
+        <div class="chapter-title">
+          <h2>VII. Catálogo Inicial: Ingredientes Comuns</h2>
+          <span class="page">Pág. 7</span>
+        </div>
+
+        <p class="dropcap">
+          O mundo é grande, mas o bolso do iniciante é curto. Abaixo está o catálogo real de campo:
+          itens comuns para começar sem morrer antes de aprender.
+        </p>
+
+        <div class="callout">
+          <div class="callout-title">Ordem dos elementos (referência)</div>
+          <p class="small muted" style="margin:0">
+            <span class="pill">Fogo</span> <span class="pill">Vento</span> <span class="pill">Raio</span>
+            <span class="pill">Terra</span> <span class="pill">Água</span> <span class="pill">Yin</span> <span class="pill">Yang</span>
+          </p>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Catálogo inicial de ingredientes" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Ingrediente</th>
+                <th>Elemento</th>
+                <th>Coeficiente</th>
+                <th>Como obter</th>
+                <th>Notas de uso (RP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Coef 5 -->
+              <tr>
+                <td><strong>Lasca de Carvão</strong></td>
+                <td>Fogo</td>
+                <td>5</td>
+                <td>Usando um <strong>Almofariz e Pistilo</strong> para macerar carvão.</td>
+                <td class="muted">Fogo de entrada: bom para aprender “dano/debuff” sem exagerar.</td>
+              </tr>
+              <tr>
+                <td><strong>Asa de Inseto</strong></td>
+                <td>Vento</td>
+                <td>5</td>
+                <td>Esfolando pequenos <strong>insetos voadores</strong> (fracos; derrotáveis no soco).</td>
+                <td class="muted">Ingrediente “de prática”: útil para ajustes e para fazer Mistura.</td>
+              </tr>
+              <tr>
+                <td><strong>Lã</strong></td>
+                <td>Raio</td>
+                <td>5</td>
+                <td>Esfolando <strong>ovelhas</strong> (há muitas na praia).</td>
+                <td class="muted">Bom para buffs leves; serve como “aquecimento” de Raio.</td>
+              </tr>
+              <tr>
+                <td><strong>Pé de Coelho</strong></td>
+                <td>Terra</td>
+                <td>5</td>
+                <td>Esfolando <strong>coelhos</strong> (há muitas na praia).</td>
+                <td class="muted">Terra mínima: ajuda a “segurar” a poção quando está instável.</td>
+              </tr>
+              <tr>
+                <td><strong>Olho de Sapo</strong></td>
+                <td>Água</td>
+                <td>5</td>
+                <td>Esfolando <strong>sapos</strong> no pântano acima de uma mina, ao lado do <strong>Assentamento da Aristocracia Rubra</strong>.</td>
+                <td class="muted">Água de controle; excelente para anulação de Fogo e setups com Vento.</td>
+              </tr>
+              <tr>
+                <td><strong>Gordura</strong></td>
+                <td>Yin</td>
+                <td>5</td>
+                <td>Pode ser encontrada esfolando <strong>qualquer animal</strong>.</td>
+                <td class="muted">Selo “manso”: fecha a poção com sutileza e aprendizado.</td>
+              </tr>
+              <tr>
+                <td><strong>Sal</strong></td>
+                <td>Yang</td>
+                <td>5</td>
+                <td>Minerando <strong>veias de sal</strong> em grandes corpos d’água ou na praia.</td>
+                <td class="muted">Selo “bruto”: fecha a poção com manifestação — e risco.</td>
+              </tr>
+
+              <!-- Coef 10 -->
+              <tr>
+                <td><strong>Fragmento de Carvão Magmático</strong></td>
+                <td>Fogo</td>
+                <td>10</td>
+                <td>Localizado em <strong>minas profundas</strong> ou em locais de <strong>muito calor</strong>.</td>
+                <td class="muted">Fogo sério: ótimo para debuff/dano, perigoso se combinado com Yang.</td>
+              </tr>
+              <tr>
+                <td><strong>Musgo de Corrente Ascendente</strong></td>
+                <td>Vento</td>
+                <td>10</td>
+                <td>Ao pé de árvores em locais com <strong>muita ventania</strong>; perto do <strong>desfiladeiro do deserto</strong> há algumas.</td>
+                <td class="muted">Mobilidade forte: bom para setups que empurram Terra (tank) de forma “estranha”.</td>
+              </tr>
+              <tr>
+                <td><strong>Âmbar Elétrico</strong></td>
+                <td>Raio</td>
+                <td>10</td>
+                <td>Normalmente em <strong>cavernas úmidas e curtas</strong> — dizem que “capturou um raio”.</td>
+                <td class="muted">Buff real: perfeito para impulsionar Água (controle) ou alimentar Fogo.</td>
+              </tr>
+              <tr>
+                <td><strong>Raízes</strong></td>
+                <td>Terra</td>
+                <td>10</td>
+                <td>Encontradas na <strong>interseção dos climas</strong>: região amena entre Montanhas, Deserto e Floresta.</td>
+                <td class="muted">Tank de verdade: ótimo para estabilizar misturas que estão “correndo”.</td>
+              </tr>
+              <tr>
+                <td><strong>Água Cristalizada</strong></td>
+                <td>Água</td>
+                <td>10</td>
+                <td>Costuma surgir em <strong>noites frias</strong> nos corpos d’água.</td>
+                <td class="muted">Controle forte: excelente para anular Fogo e responder Raio.</td>
+              </tr>
+              <tr>
+                <td><strong>Flor do Crepúsculo</strong></td>
+                <td>Yin</td>
+                <td>10</td>
+                <td>Surge durante a <strong>noite</strong>; o véu da <strong>Aristocracia</strong> parece aumentar seu surgimento por aquelas bandas.</td>
+                <td class="muted">Fechamento sutil e eficiente: ideal para poções “inteligentes”.</td>
+              </tr>
+              <tr>
+                <td><strong>Flor da Alvorada</strong></td>
+                <td>Yang</td>
+                <td>10</td>
+                <td>Surge durante o <strong>dia</strong>; o raiar do <strong>Império do Sol</strong> parece atraí-las e fazê-las surgir mais perto deles.</td>
+                <td class="muted">Fechamento brutal: ótimo quando você quer “resultado” — e aceita o custo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Como usar o catálogo (sem morrer)</div>
+          <ol style="margin:0; padding-left: 18px;">
+            <li>Escolha o elemento alvo (o que você quer alto).</li>
+            <li>Adicione um ingrediente do alvo (ex.: Água Cristalizada 10).</li>
+            <li>Use <strong>impulso</strong> para converter e somar (ex.: Raio impulsiona Água → vira Água a mais).</li>
+            <li>Se passar do ponto, use <strong>anulação</strong> do par direto (ex.: Água vs Fogo) para “limpar excesso”.</li>
+            <li>Feche com <strong>Yin</strong> (controle) ou <strong>Yang</strong> (manifestação).</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- CAP 8 -->
+      <section class="chapter" id="cap8">
+        <div class="chapter-title">
+          <h2>VIII. Encerramento</h2>
+          <span class="page">Pág. 8</span>
+        </div>
+
+        <p class="dropcap">
+          Se este livro te fez sobreviver ao primeiro frasco, já cumpriu seu dever. Agora faça o que todo alquimista
+          precisa fazer: <strong>anotar</strong>. Anote o que você bebeu. Anote o que aconteceu. Anote o que quase aconteceu.
+          A alquimia não perdoa quem confia apenas na memória.
+        </p>
+
+        <div class="blockquote">
+          “Você terá que se aventurar por conta própria… mas isto aqui te poupa de morrer por ignorância.”
+          <br/>— Borjk Antena, Triângulo da Confederação dos Pesquisadores
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Triângulo da Confederação dos Pesquisadores • Compêndio Básico de Alquimia</span>
+    </footer>
+  </article>
+</body>
+</html>

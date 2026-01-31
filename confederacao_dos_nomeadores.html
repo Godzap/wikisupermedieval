@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confederação dos Nomeadores - Super Medieval Wiki</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'stone-dark': '#121212',
+                        'parchment': '#dcd4c8',
+                        'gold': '#c89f65',
+                        'copper': '#b87333', /* Cobre para os Nomeadores */
+                        'copper-dark': '#8a5220',
+                        'mystic-blue': '#1e293b', /* Azul Ardósia Escuro */
+                        'mystic-light': '#94a3b8',
+                    },
+                    fontFamily: {
+                        header: ['Cinzel', 'Georgia', 'serif'],
+                        body: ['EB Garamond', 'Georgia', 'serif'],
+                        grotesk: ['Barlow Condensed', 'Arial', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        'main-bg': "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48ZmlsdGVyIGlkPSJzY3JhdGNoIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1encyPSIwLjUiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48ZmVEaXNwbGFjZW1lbnRJbiA9IlNvdXJjZUdyYXBoaWMiIHNjYWxlPSI1MCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxMjEyMTIiLz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjc2NyYXRjaCkiIG9wYWNpdHk9IjAuMDciLz48L3N2Zz4=')"
+                    },
+                    boxShadow: {
+                        'copper-glow': '0 0 15px rgba(184, 115, 51, 0.3)',
+                    },
+                    textShadow: {
+                        'default': '1px 1px 2px rgba(0,0,0,0.7)',
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@400;500;600&display=swap');
+        
+        html{scroll-behavior:smooth}
+        body{background-color:#121212;color:#dcd4c8;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48ZmlsdGVyIGlkPSJzY3JhdGNoIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1encyPSIwLjUiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48ZmVEaXNwbGFjZW1lbnRJbiA9IlNvdXJjZUdyYXBoaWMiIHNjYWxlPSI1MCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxMjEyMTIiLz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjc2NyYXRjaCkiIG9wYWNpdHk9IjAuMDciLz48L3N2Zz4=");background-attachment:fixed;overflow-x:hidden;text-shadow:1px 1px 2px rgba(0,0,0,0.7)}
+    </style>
+    <style>
+        /* Nomeadores Theme - Academic/Cosmic Blue & Copper */
+        .nomeadores-theme {
+            background-color: #0f172a; /* Azul Noite Profundo (Acadêmico) */
+            color: #e2e8f0; /* Branco Gelo/Papel */
+            /* Padrão sutil de geometria/grade */
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2394a3b8' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .nomeadores-theme .header-text-nomeadores {
+            color: #b87333; /* Cobre */
+            text-shadow: 0 0 10px rgba(184, 115, 51, 0.5);
+        }
+        .nomeadores-theme .card-nomeadores {
+            background-color: #1e293b; /* Azul Escuro Fosco */
+            border: 1px solid #b87333; /* Borda de Cobre */
+            box-shadow: 0 0 25px rgba(15, 23, 42, 0.8), inset 0 0 10px rgba(0,0,0,0.5);
+        }
+        .nomeadores-theme .button-nomeadores {
+            background-color: transparent;
+            color: #cbd5e1;
+            border: 1px solid #b87333;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        .nomeadores-theme .button-nomeadores:hover {
+            background-color: #b87333;
+            color: #0f172a; /* Texto escuro no hover cobre */
+            box-shadow: 0 0 15px rgba(184, 115, 51, 0.4);
+            transform: translateY(-2px);
+        }
+        .nomeadores-theme .modal-content-nomeadores {
+            background-color: #1e293b;
+            border: 1px solid #b87333;
+            color: #e2e8f0;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+        }
+        .nomeadores-theme .text-copper-light {
+             color: #fdba74; /* Cobre claro para destaque */
+        }
+        .nomeadores-theme .text-nomeadores-highlight {
+            color: #b87333; /* Destaque principal Cobre */
+            font-weight: bold;
+        }
+        .nomeadores-theme .header-divider-nomeadores {
+            background: linear-gradient(to right, transparent, #b87333, transparent);
+            opacity: 0.6;
+        }
+        .nomeadores-theme .quote-nomeadores {
+            border-left: 3px solid #b87333;
+            background-color: rgba(184, 115, 51, 0.1);
+            font-style: italic;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body class="font-body nomeadores-theme">
+    <header class="py-6 px-4 relative">
+        <div class="container mx-auto">
+            <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center">
+                    <div class="text-2xl font-header tracking-wider flex flex-col">
+                        <a href="index.html" class="hover:text-gold transition-colors">
+                            <span class="text-parchment">SUPER MEDIEVAL</span>
+                            <span class="text-gold mt-[-5px]">WIKI</span>
+                        </a>
+                    </div>
+                </div>
+                <nav class="desktop-nav hidden lg:flex items-center space-x-8 text-parchment">
+                    <a href="index.html" class="hover:text-gold transition-colors font-medium tracking-wider">Home</a>
+                    <a href="armas.html" class="hover:text-gold transition-colors font-medium tracking-wider">Armas</a>
+                    <a href="classes.html" class="hover:text-gold transition-colors font-medium tracking-wider">Classes</a>
+                    <a href="armaduras.html" class="hover:text-gold transition-colors font-medium tracking-wider">Armaduras</a>
+                    <a href="atributos.html" class="hover:text-gold transition-colors font-medium tracking-wider">Atributos</a>
+                </nav>
+                <div class="mobile-menu lg:hidden">
+                    <button id="mobileMenuToggle" class="text-parchment"><i class="fas fa-bars text-2xl"></i></button>
+                </div>
+            </div>
+            <div class="header-divider-nomeadores w-full h-px mt-3"></div>
+        </div>
+    </header>
+
+    <div id="mobileNav" class="fixed inset-0 bg-stone-dark z-50 hidden">
+        <div class="container mx-auto p-8 h-full flex flex-col">
+            <div class="flex justify-end mb-16">
+                <button id="closeMobileMenu" class="text-parchment text-3xl"><i class="fas fa-times"></i></button>
+            </div>
+            <nav class="flex flex-col items-center space-y-8 text-xl">
+                <a href="index.html" class="text-parchment hover:text-gold text-2xl font-header tracking-widest">Home</a>
+                <a href="armas.html" class="text-parchment hover:text-gold text-2xl font-header tracking-widest">Armas</a>
+                <a href="classes.html" class="text-parchment hover:text-gold text-2xl font-header tracking-widest">Classes</a>
+                <a href="armaduras.html" class="text-parchment hover:text-gold text-2xl font-header tracking-widest">Armaduras</a>
+                <a href="atributos.html" class="text-parchment hover:text-gold text-2xl font-header tracking-widest">Atributos</a>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-4 py-8 relative z-10">
+        <div class="max-w-4xl mx-auto p-6 rounded-lg card-nomeadores space-y-8">
+            
+            <div class="flex justify-center -mt-2 mb-4">
+                <img src="Assets/Imagens/ConfederacaoPlaceholder.png" alt="Símbolo da Confederação" class="w-40 h-auto">
+            </div>
+
+            <section>
+                <h2 class="text-4xl font-header text-center header-text-nomeadores mb-4 tracking-wider">Confederação dos Nomeadores</h2>
+                <div class="header-divider-nomeadores w-1/2 mx-auto mb-8"></div>
+                
+                <p class="text-lg leading-relaxed mb-6 text-justify">
+                    A Confederação dos Nomeadores é uma <strong class="text-nomeadores-highlight">Sofocracia Meritocrática</strong>. Não somos uma monarquia governada pelo sangue, nem uma aristocracia de títulos vazios. Nosso poder não emana de deuses ou da força bruta, mas da clareza do pensamento e da utilidade do conhecimento. A liderança é conquistada através da competência comprovada e da contribuição para o nosso propósito coletivo.
+                </p>
+                <p class="text-lg leading-relaxed mb-6 text-justify">
+                    Nossa política é a do debate lógico. As decisões são tomadas em conselhos, onde a evidência é o argumento supremo e a solução mais racional se torna a lei. Cada indivíduo é uma engrenagem em nossa grande máquina de sobrevivência e descoberta, valorizado estritamente por sua função e pela qualidade de sua contribuição. A hierarquia existe para organizar, não para oprimir.
+                </p>
+                <p class="text-lg leading-relaxed mb-6 text-justify">
+                    Não buscamos a conquista de terras, mas sim o mapeamento da realidade. Evitamos conflitos desnecessários, pois são um desperdício de recursos, mas agimos com força decisiva e calculada quando nossa sobrevivência é ameaçada ou quando uma oportunidade única de aquisição de conhecimento se apresenta. Para os de fora, podemos parecer isolados ou indiferentes; na verdade, estamos sempre analisando.
+                </p>
+                
+                
+                <p class="text-lg leading-relaxed text-justify quote-nomeadores p-4 rounded-lg">
+                    A Confederação é um refúgio para todos que foram abandonados pelas velhas certezas. Não importa sua origem, seu sangue ou sua antiga fé. Se sua mente é sua melhor arma e a curiosidade é sua bússola, você tem um lugar conosco. Aqui, a única nobreza que reconhecemos é a do intelecto.
+                </p>
+                
+            </section>
+
+            <section>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <button data-modal-target="historia-modal" class="button-nomeadores w-full py-3 rounded text-center">
+                        <i class="fas fa-book-open mr-2"></i> História
+                    </button>
+                    <button data-modal-target="cultura-modal" class="button-nomeadores w-full py-3 rounded text-center">
+                        <i class="fas fa-atom mr-2"></i> Cultura
+                    </button>
+                    <button data-modal-target="estrutura-modal" class="button-nomeadores w-full py-3 rounded text-center">
+                        <i class="fas fa-sitemap mr-2"></i> Estrutura
+                    </button>
+                    <button data-modal-target="relacoes-modal" class="button-nomeadores w-full py-3 rounded text-center">
+                        <i class="fas fa-handshake mr-2"></i> Relações
+                    </button>
+                    <button data-modal-target="recrutamento-modal" class="button-nomeadores w-full py-3 rounded text-center">
+                        <i class="fas fa-user-graduate mr-2"></i> Recrutamento
+                    </button>
+                    <button data-modal-target="objetivos-modal" class="button-nomeadores w-full py-3 rounded text-center">
+                        <i class="fas fa-crosshairs mr-2"></i> Objetivos
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="historia-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="modal-content-nomeadores max-w-3xl w-full rounded-lg p-8 relative max-h-[90vh] overflow-y-auto">
+            <button data-modal-close="historia-modal" class="absolute top-4 right-4 text-gray-400 hover:text-copper-light text-3xl">&times;</button>
+            <h3 class="text-3xl font-header header-text-nomeadores mb-6 text-center tracking-wider">Origem e Fundação</h3>
+            <div class="space-y-6 text-justify">
+                <p class="text-lg">Houve um tempo em que a humanidade acreditava que as leis da natureza eram imutáveis. A gravidade, o ciclo da vida e da morte, as estações e o próprio tempo, tudo obedecia a regras absolutas, aceitas sem contestação. As canções de Viridia falavam de um mundo próspero, mas essas melodias se tornaram ecos após o Cataclisma, que trouxe consigo o desespero e a anomalia.</p>
+                
+                <div class="p-4 rounded-lg border border-gray-600/30 bg-black/20">
+                    <h4 class="text-2xl font-header text-nomeadores-highlight mb-3"><i class="fas fa-infinity fa-fw mr-2"></i>A Queda da Lógica</h4>
+                    <div class="header-divider-nomeadores w-1/4 mb-4 opacity-50"></div>
+                    <p class="font-light text-base mb-3">
+                        Foi então que a realidade sangrou. Ergueu-se o primeiro Vorath, o Rei que desafiou a morte e venceu, provando que a mortalidade era uma regra que podia ser quebrada. E, mais tarde, ele caiu pelas mãos daquele que comandava o Sol, provando que nem mesmo a imortalidade era absoluta. O mundo estremeceu. A lógica cedeu. E os céus nunca mais pareceram confiáveis.
+                    </p>
+                    <p class="font-light text-base">
+                        Foi neste cenário de caos conceitual que um novo tipo de estudioso emergiu, não mais apenas eruditos ou alquimistas, mas Nomeadores.
+                    </p>
+                    </div>
+
+                <div class="p-4 rounded-lg border border-gray-600/30 bg-black/20">
+                    <h4 class="text-2xl font-header text-nomeadores-highlight mb-3"><i class="fas fa-eye fa-fw mr-2"></i>Irildum, o Primeiro</h4>
+                    <div class="header-divider-nomeadores w-1/4 mb-4 opacity-50"></div>
+                    <p class="font-light text-base mb-3">
+                        <Strong class="text-nomeadores-highlight">Irildum, o Soturno,</Strong> foi o primeiro deles. Um homem atormentado por perguntas que ninguém mais ousava fazer. Dizem que ele testemunhou O Iluminado, uma figura que transcendeu a carne, que abandonou o tempo, que se tornou um conceito puro. Ao presenciar e nomear aquele evento, Irildum compreendeu a verdade fundamental: nomear é conhecer, conhecer é dominar.
+                    </p>
+                    <p class="font-light text-base">
+                        Assim nasceu a Confederação: não como um reino, mas como uma rede de sabedoria, conectada não por muralhas, mas por ideias. Uma sociedade forjada na certeza de que, em um mundo onde as leis se dobram, aquele que as nomeia é aquele que reina.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="cultura-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="modal-content-nomeadores max-w-3xl w-full rounded-lg p-8 relative max-h-[90vh] overflow-y-auto">
+            <button data-modal-close="cultura-modal" class="absolute top-4 right-4 text-gray-400 hover:text-copper-light text-3xl">&times;</button>
+            <h3 class="text-3xl font-header header-text-nomeadores mb-6 text-center tracking-wider">Cultura e Tecnologia</h3>
+            <div class="space-y-6 text-justify">
+                <p class="text-lg">A Confederação dos Nomeadores distingue-se pelo seu foco obsessivo no estudo, na lógica e no aprimoramento do intelecto humano.</p>
+
+                <div class="p-4 rounded-lg border border-gray-600/30 bg-black/20">
+                    <h4 class="text-2xl font-header text-nomeadores-highlight mb-3"><i class="fas fa-scroll fa-fw mr-2"></i>O Poder dos Nomes</h4>
+                    <div class="header-divider-nomeadores w-1/4 mb-4 opacity-50"></div>
+                    <p class="font-light text-base mb-3">
+                        Para um Nomeador, a linguagem não é apenas comunicação, é uma ferramenta de alteração da realidade. Eles estudam línguas mortas e runas antigas para encontrar as "Palavras Verdadeiras" que descrevem a essência das coisas.
+                    </p>
+                    <p class="font-light text-base">
+                        Sua tecnologia reflete isso: instrumentos de cobre e vidro gravados com definições precisas que parecem funcionar melhor do que deveriam, autômatos simples movidos por instruções lógicas complexas e mapas que se reescrevem conforme a terra muda.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-lg border border-gray-600/30 bg-black/20">
+                    <h4 class="text-2xl font-header text-nomeadores-highlight mb-3"><i class="fas fa-network-wired fa-fw mr-2"></i>A Rede de Conhecimento</h4>
+                    <div class="header-divider-nomeadores w-1/4 mb-4 opacity-50"></div>
+                    <p class="font-light text-base">
+                        Diferente de nações com fronteiras físicas rígidas, a Confederação é formada por <strong class="text-nomeadores-highlight">Centros Culturais</strong> e Observatórios interconectados. Um membro da Confederação é cidadão do conhecimento, não de um pedaço de terra. Suas bibliotecas são consideradas solo neutro e sagrado.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="estrutura-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="modal-content-nomeadores max-w-3xl w-full rounded-lg p-8 relative max-h-[90vh] overflow-y-auto">
+            <button data-modal-close="estrutura-modal" class="absolute top-4 right-4 text-gray-400 hover:text-copper-light text-3xl">&times;</button>
+            <h3 class="text-3xl font-header header-text-nomeadores mb-6 text-center tracking-wider">Estrutura Acadêmica</h3>
+            <div class="space-y-6 text-justify">
+                
+                <div class="p-4 rounded-lg border border-gray-600/30 bg-black/20">
+                    <h4 class="text-2xl font-header text-nomeadores-highlight mb-3"><i class="fas fa-layer-group fa-fw mr-2"></i>Meritocracia Intelectual</h4>
+                    <div class="header-divider-nomeadores w-1/4 mb-4 opacity-50"></div>
+                    <p class="font-light text-base mb-4">
+                        Não existem reis ou nobres de sangue na Confederação. A hierarquia é determinada pela contribuição ao Grande Arquivo e pela capacidade de resolver os mistérios da Ruptura.
+                    </p>
+                    <ul class="list-none space-y-3 ml-2">
+                        <li>
+                            <strong class="text-copper-light block text-lg">O Conselho dos Arquivistas</strong>
+                            <span class="font-light text-sm">Um grupo rotativo dos estudiosos mais proeminentes que tomam decisões estratégicas e alocam recursos para pesquisas vitais.</span>
+                        </li>
+                        <li>
+                            <strong class="text-copper-light block text-lg">Nomeadores Plenos</strong>
+                            <span class="font-light text-sm">Aqueles que provaram sua capacidade de definir fenômenos complexos. Eles lideram observatórios e projetos de pesquisa.</span>
+                        </li>
+                        <li>
+                            <strong class="text-copper-light block text-lg">Observadores</strong>
+                            <span class="font-light text-sm">Agentes de campo e estudiosos júnior, responsáveis por coletar dados e monitorar a Tormenta.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="relacoes-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="modal-content-nomeadores max-w-3xl w-full rounded-lg p-8 relative max-h-[90vh] overflow-y-auto">
+            <button data-modal-close="relacoes-modal" class="absolute top-4 right-4 text-gray-400 hover:text-copper-light text-3xl">&times;</button>
+            <h3 class="text-3xl font-header header-text-nomeadores mb-6 text-center tracking-wider">Relações Externas</h3>
+            <div class="space-y-6 text-justify">
+                <p class="text-lg">A Confederação mantém uma postura de neutralidade analítica, vendo outras facções frequentemente como objetos de estudo ou parceiros pragmáticos.</p>
+
+                <div class="space-y-4">
+                    <div class="p-3 border-l-2 border-red-800 bg-black/20">
+                        <strong class="text-nomeadores-highlight block text-lg">Império do Sol</strong>
+                        <p class="font-light text-sm">Relação Tensa. O Império vê a ciência dos Nomeadores como uma tentativa arrogante de explicar o divino sem fé. A Confederação vê o Império como "ineficiência cognitiva" e dogmatismo que cega para a verdade dos fatos.</p>
+                    </div>
+
+                    <div class="p-3 border-l-2 border-red-900 bg-black/20">
+                        <strong class="text-nomeadores-highlight block text-lg">Corte Carmesim</strong>
+                        <p class="font-light text-sm">Curiosidade Científica. A Confederação é fascinada pela biologia imortal dos vampiros. Existem acordos discretos para o estudo de amostras de sangue, desprovidos do misticismo da Corte, focados puramente na mecânica da imortalidade.</p>
+                    </div>
+
+                    <div class="p-3 border-l-2 border-yellow-600 bg-black/20">
+                        <strong class="text-nomeadores-highlight block text-lg">Herdeiros de Malzahir</strong>
+                        <p class="font-light text-sm">Parceiros Comerciais. A relação mais estável. Os Nomeadores trocam instrumentos de navegação e cartografia avançada por recursos raros e manuscritos antigos preservados pelos Herdeiros.</p>
+                    </div>
+
+                    <div class="p-3 border-l-2 border-green-700 bg-black/20">
+                        <strong class="text-nomeadores-highlight block text-lg">Guilda dos Aventureiros</strong>
+                        <p class="font-light text-sm">Ferramentas de Campo. A Confederação frequentemente contrata a Guilda para proteção em expedições perigosas ou para recuperar artefatos em zonas de alta instabilidade onde seus estudiosos não podem ir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="recrutamento-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="modal-content-nomeadores max-w-3xl w-full rounded-lg p-8 relative max-h-[90vh] overflow-y-auto">
+            <button data-modal-close="recrutamento-modal" class="absolute top-4 right-4 text-gray-400 hover:text-copper-light text-3xl">&times;</button>
+            <h3 class="text-3xl font-header header-text-nomeadores mb-6 text-center tracking-wider">Admissão e Estudo</h3>
+            <div class="space-y-6 text-justify">
+                
+                <div class="p-4 rounded-lg border border-gray-600/30 bg-black/20">
+                    <h4 class="text-2xl font-header text-nomeadores-highlight mb-3"><i class="fas fa-brain fa-fw mr-2"></i>O Teste de Definição</h4>
+                    <div class="header-divider-nomeadores w-1/4 mb-4 opacity-50"></div>
+                    <p class="font-light text-base mb-3">
+                        A Confederação não recruta por força ou linhagem. Qualquer indivíduo, de qualquer origem, que demonstre capacidade de raciocínio lógico superior e curiosidade pode tentar o ingresso.
+                    </p>
+                    <p class="font-light text-base">
+                        O teste não envolve espadas. O candidato é colocado diante de um fenômeno desconhecido ou um objeto complexo e deve descrevê-lo, categorizá-lo e nomeá-lo de forma que revele sua função real. Falhar significa retornar à vida comum; ter sucesso significa o início de uma vida de aprendizado contínuo.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="objetivos-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="modal-content-nomeadores max-w-3xl w-full rounded-lg p-8 relative max-h-[90vh] overflow-y-auto">
+            <button data-modal-close="objetivos-modal" class="absolute top-4 right-4 text-gray-400 hover:text-copper-light text-3xl">&times;</button>
+            <h3 class="text-3xl font-header header-text-nomeadores mb-6 text-center tracking-wider">Objetivos e Pesquisa</h3>
+            <div class="space-y-6 text-justify">
+                <p class="text-lg">O objetivo final da Confederação é <strong class="text-nomeadores-highlight">Decodificar a Realidade</strong>. Eles veem os eventos recentes — a Tormenta, os monstros, a magia selvagem — como variáveis em uma equação que ainda não foi resolvida.</p>
+
+                <div class="p-4 rounded-lg border border-gray-600/30 bg-black/20">
+                    <h4 class="text-2xl font-header text-nomeadores-highlight mb-3"><i class="fas fa-compass fa-fw mr-2"></i>A Expedição a Nornheim</h4>
+                    <div class="header-divider-nomeadores w-1/4 mb-4 opacity-50"></div>
+                    <p class="font-light text-base mb-3">
+                        Enquanto o Império busca relíquias sagradas e a Corte busca sangue antigo, os Nomeadores viajam a Nornheim para encontrar a <strong>FONTE</strong>.
+                    </p>
+                    <p class="font-light text-base">
+                        Eles teorizam que o arquipélago contém resquícios da "Linguagem Primordial" ou das leis físicas originais antes da Ruptura. Se eles puderem catalogar e compreender essas leis, acreditam que a humanidade poderá não apenas sobreviver à Tormenta, mas controlá-la, restaurando a ordem através do conhecimento absoluto.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="Assets/js/main.js" defer></script>
+</body>
+</html>
